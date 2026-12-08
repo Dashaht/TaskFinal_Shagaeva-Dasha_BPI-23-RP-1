@@ -1,0 +1,74 @@
+<!-- index.html — Главная страница приложения. Содержит структуру интерфейса: шапку, панель фильтров, сетки для карточек и модальное окно. -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог фильмов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Шапка сайта с навигацией-->
+  <header class="header">
+    <h1>🎬 Каталог фильмов</h1>
+    <nav class="nav">
+      <!-- Кнопка переключения на вкладку поиска -->
+      <button id="nav-search" class="nav-btn active">Поиск</button>
+      <!-- Кнопка переключения на вкладку избранного со счетчиком -->
+      <button id="nav-favorites" class="nav-btn">Избранное (<span id="fav-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- Секция поиска фильмов -->
+    <section id="search-section" class="section">
+      <div class="controls">
+        <!-- Поле ввода для поиска с подсказкой -->
+        <input type="text" id="search-input" placeholder="Введите название (например: Batman, Matrix, Friends)..." autocomplete="off">
+        
+        <!-- Выпадающий список для фильтрации по типу контента -->
+        <select id="type-select">
+          <option value="all">Все типы</option>
+          <option value="movie">Фильмы</option>
+          <option value="series">Сериалы</option>
+          <option value="episode">Эпизоды</option>
+        </select>
+
+        <!-- Выпадающий список для сортировки по году -->
+        <select id="sort-select">
+          <option value="none">Без сортировки</option>
+          <option value="year-desc">Год (сначала новые)</option>
+          <option value="year-asc">Год (сначала старые)</option>
+        </select>
+      </div>
+      
+      <!-- Блок для вывода статусов: "Загрузка...", "Найдено N фильмов" или ошибок -->
+      <p id="status-message" class="status"></p>
+      
+      <!-- Сетка, в которую JS будет рендерить карточки найденных фильмов -->
+      <div id="movies-grid" class="grid"></div>
+    </section>
+
+    <!-- Секция избранного (по умолчанию скрыта атрибутом hidden) -->
+    <section id="favorites-section" class="section" hidden>
+      <p id="fav-empty-message" class="status">В избранном пока пусто.</p>
+      <div id="favorites-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- Модальное окно для отображения детальной информации о фильме -->
+  <div id="movie-modal" class="modal hidden">
+    <!-- Затемненный фон, клик по которому закрывает окно -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <!-- Контейнер с контентом модального окна -->
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">×</button>
+      <!-- Сюда JS будет вставлять постер, описание и данные о фильме -->
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Подключение главного модуля приложения (тип module обязателен для import/export) -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
