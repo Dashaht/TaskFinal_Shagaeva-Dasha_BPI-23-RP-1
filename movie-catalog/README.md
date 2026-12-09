@@ -24,7 +24,7 @@
 - **Внешний REST API:** [OMDb API](https://omdbapi.com) (Open Movie Database).
 
 ## 🔗 Ссылка на репозиторий
-Исходный код проекта размещён на GitHub: [ ](https://github.com)
+Исходный код проекта размещён на GitHub: [https://github.com/Dashaht/TaskFinal_Shagaeva-Dasha_BPI-23-RP-1.git](https://github.com/Dashaht/TaskFinal_Shagaeva-Dasha_BPI-23-RP-1.git)
 
 ## 🔑 Настройка API-ключа
 
